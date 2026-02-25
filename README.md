@@ -1,7 +1,5 @@
 这是自动化测试的笔记：
 
-
-
 ```py
 AutoTest_Py
 ├─ 1.language base and practice # python 语言的基础练习
