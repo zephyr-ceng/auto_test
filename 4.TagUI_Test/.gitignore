@@ -1,0 +1,10 @@
+data/
+tagUI/
+tests/
+utils/
+readme.md
+config.ini
+
+*.py
+*.yaml
+*.yml

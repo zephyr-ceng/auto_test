@@ -1,0 +1,27 @@
+功能：
+    0、注册 regiser
+        用户名，手机号，身份证（18位），密码（两次确认，长度6）
+    1、查询 query
+        账号必须存在，密码输入三次机会（均错误后锁卡）
+    2、取款 get_money ：取款金额不能大于存款
+    3、存款 add_money  ：金额必须大于0，且为100的整数
+    4、转账 save_money ：两个账户都存在，转账金额小于余额
+    5、锁卡 lock ：使用身份证，冻结账号
+    6、解卡 unlock ：使用身份证解卡
+    7、补卡 new_card ：身份证补卡，之前的作废
+    8、改密 change_pwd ：原密码改密，身份证改密
+    9、退出 save（信息保存）
+
+项目分析：
+    卡card：
+        cardid,password,money,islock    
+    用户person:
+        name,userid,phone,card(银行卡对象)
+    ATM机controller:
+        具体功能
+    视图views：
+
+
+    数据存储：
+        卡号
+        省份证

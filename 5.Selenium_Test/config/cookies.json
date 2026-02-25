@@ -1,0 +1,23 @@
+{
+  "created_at": "2026-01-23T17:26:46.299112",
+  "cookies": {
+    "cookies": [
+      {
+        "domain": "tars.finetool.cn",
+        "expires": 1770456406.827025,
+        "httpOnly": false,
+        "name": "session",
+        "path": "/",
+        "priority": "Medium",
+        "sameParty": false,
+        "sameSite": "None",
+        "secure": true,
+        "session": false,
+        "size": 43,
+        "sourcePort": 443,
+        "sourceScheme": "Secure",
+        "value": "dd48e624-187f-40bd-8151-27cfe4a0e21e"
+      }
+    ]
+  }
+}

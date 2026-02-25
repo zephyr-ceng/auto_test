@@ -1,0 +1,6 @@
+2022-03-17 17:02:42,643 INFO [root] [test_case.py (test_case_02:22] - info
+2022-03-17 17:02:42,643 ERROR [root] [test_case.py (test_case_02:23] - error
+2022-03-17 17:03:05,138 INFO [root] [test_case.py (test_case_02:22] - info
+2022-03-17 17:03:05,138 ERROR [root] [test_case.py (test_case_02:23] - error
+2022-03-17 17:03:33,080 INFO [root] [test_case.py (test_case_02:22] - info
+2022-03-17 17:03:33,080 ERROR [root] [test_case.py (test_case_02:23] - error

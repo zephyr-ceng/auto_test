@@ -1,0 +1,10 @@
+baidu_login:
+  search_input:
+    by: xpath
+    value: '//*[@id="chat-textarea"]'
+  search_button:
+    by: xpath
+    value: '//*[@id="chat-submit-button"]'
+  search_results:
+    by: class
+    value: 'c-container'

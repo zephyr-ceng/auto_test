@@ -1,0 +1,20 @@
+selenium Grid介绍：
+    分布式测试，解决兼容性
+    由hub和node节注册信息
+    脚本->hub节点->node节点
+    cap = {"browName":"firefox","version":"","platform":"windows"}
+    URL = 'hub地址'
+    driver = webdriver.Re,ote(URL,cap)
+
+
+
+登录：
+    URl: http://be-toutiao-web.itheima.net/#/login
+    user:13911111111
+    pwd:246810
+
+验证码：
+    通过cookies
+    driver.add_cookies()
+    driver.add_cookies
+发布文章URL：http://be-toutiao-web.itheima.net/#/publish

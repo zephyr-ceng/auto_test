@@ -1,0 +1,162 @@
+2022-03-17 15:35:25,233 INFO [root] [base.py (__init__:13] - 正在初始化driver
+2022-03-17 15:35:25,234 INFO [root] [base.py (base_send:25] - 正在输入：13911111111
+2022-03-17 15:35:25,234 INFO [root] [base.py (base_find:19] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(2) > div > div > input')
+2022-03-17 15:35:25,331 INFO [root] [base.py (base_send:25] - 正在输入：246810
+2022-03-17 15:35:25,332 INFO [root] [base.py (base_find:19] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(3) > div > div > input')
+2022-03-17 15:35:27,423 INFO [root] [base.py (base_click:33] - 正在点击：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 15:35:27,423 INFO [root] [base.py (base_find:19] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 15:35:34,481 INFO [root] [base.py (base_get_text:39] - 正在获取文本
+2022-03-17 15:35:34,482 INFO [root] [base.py (base_find:19] - 正在查找元素：('xpath', '/html/body/div[1]/section/section/header/div/span/span')
+2022-03-17 15:35:35,536 ERROR [root] [base.py (base_get_img:44] - 断言错误，正在截图写入报告
+2022-03-17 15:56:58,806 INFO [root] [base.py (__init__:13] - 正在初始化driver
+2022-03-17 15:56:58,808 INFO [root] [base.py (base_send:25] - 正在输入：13911111111
+2022-03-17 15:56:58,808 INFO [root] [base.py (base_find:19] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(2) > div > div > input')
+2022-03-17 15:56:58,913 INFO [root] [base.py (base_send:25] - 正在输入：246810
+2022-03-17 15:56:58,913 INFO [root] [base.py (base_find:19] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(3) > div > div > input')
+2022-03-17 15:57:00,993 INFO [root] [base.py (base_click:33] - 正在点击：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 15:57:00,994 INFO [root] [base.py (base_find:19] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 15:57:08,054 INFO [root] [base.py (base_get_text:39] - 正在获取文本
+2022-03-17 15:57:08,054 INFO [root] [base.py (base_find:19] - 正在查找元素：('xpath', '/html/body/div[1]/section/section/header/div/span/span')
+2022-03-17 15:57:10,157 ERROR [root] [base.py (base_get_img:44] - 断言错误，正在截图写入报告
+2022-03-17 16:00:25,715 INFO [root] [base.py (__init__:13] - 正在初始化driver
+2022-03-17 16:00:25,717 INFO [root] [base.py (base_send:25] - 正在输入：13911111111
+2022-03-17 16:00:25,717 INFO [root] [base.py (base_find:19] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(2) > div > div > input')
+2022-03-17 16:00:25,819 INFO [root] [base.py (base_send:25] - 正在输入：246810
+2022-03-17 16:00:25,820 INFO [root] [base.py (base_find:19] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(3) > div > div > input')
+2022-03-17 16:00:27,909 INFO [root] [base.py (base_click:33] - 正在点击：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 16:00:27,909 INFO [root] [base.py (base_find:19] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 16:00:34,981 INFO [root] [base.py (base_get_text:39] - 正在获取文本
+2022-03-17 16:00:34,981 INFO [root] [base.py (base_find:19] - 正在查找元素：('xpath', '/html/body/div[1]/section/section/header/div/span/span')
+2022-03-17 16:00:35,010 ERROR [root] [base.py (base_get_img:44] - 断言错误，正在截图写入报告
+2022-03-17 16:04:30,058 INFO [root] [base.py (__init__:13] - 正在初始化driver
+2022-03-17 16:04:30,059 INFO [root] [base.py (base_send:25] - 正在输入：13911111111
+2022-03-17 16:04:30,059 INFO [root] [base.py (base_find:19] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(2) > div > div > input')
+2022-03-17 16:04:30,152 INFO [root] [base.py (base_send:25] - 正在输入：246810
+2022-03-17 16:04:30,152 INFO [root] [base.py (base_find:19] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(3) > div > div > input')
+2022-03-17 16:04:32,236 INFO [root] [base.py (base_click:33] - 正在点击：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 16:04:32,236 INFO [root] [base.py (base_find:19] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 16:04:39,301 INFO [root] [base.py (base_get_text:39] - 正在获取文本
+2022-03-17 16:04:39,302 INFO [root] [base.py (base_find:19] - 正在查找元素：('xpath', '/html/body/div[1]/section/section/header/div/span/span')
+2022-03-17 16:04:39,858 ERROR [root] [base.py (base_get_img:44] - 断言错误，正在截图写入报告
+2022-03-17 16:05:28,603 INFO [root] [base.py (__init__:13] - 正在初始化driver
+2022-03-17 16:05:28,604 INFO [root] [base.py (base_send:25] - 正在输入：13911111111
+2022-03-17 16:05:28,604 INFO [root] [base.py (base_find:19] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(2) > div > div > input')
+2022-03-17 16:05:28,697 INFO [root] [base.py (base_send:25] - 正在输入：246810
+2022-03-17 16:05:28,698 INFO [root] [base.py (base_find:19] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(3) > div > div > input')
+2022-03-17 16:05:30,778 INFO [root] [base.py (base_click:33] - 正在点击：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 16:05:30,779 INFO [root] [base.py (base_find:19] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 16:05:37,851 INFO [root] [base.py (base_get_text:39] - 正在获取文本
+2022-03-17 16:05:37,851 INFO [root] [base.py (base_find:19] - 正在查找元素：('xpath', '/html/body/div[1]/section/section/header/div/span/span')
+2022-03-17 16:05:38,379 ERROR [root] [base.py (base_get_img:44] - 断言错误，正在截图写入报告
+2022-03-17 16:13:45,272 INFO [root] [base.py (__init__:14] - 正在初始化driver
+2022-03-17 16:13:45,273 INFO [root] [base.py (base_send:26] - 正在输入：13911111111
+2022-03-17 16:13:45,273 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(2) > div > div > input')
+2022-03-17 16:13:45,366 INFO [root] [base.py (base_send:26] - 正在输入：246810
+2022-03-17 16:13:45,366 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(3) > div > div > input')
+2022-03-17 16:13:47,457 INFO [root] [base.py (base_click:34] - 正在点击：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 16:13:47,457 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 16:13:54,528 INFO [root] [base.py (base_get_text:40] - 正在获取文本
+2022-03-17 16:13:54,529 INFO [root] [base.py (base_find:20] - 正在查找元素：('xpath', '/html/body/div[1]/section/section/header/div/span/span')
+2022-03-17 16:13:54,559 ERROR [root] [base.py (base_get_img:45] - 断言错误，正在截图写入报告
+2022-03-17 16:25:11,330 INFO [root] [base.py (__init__:14] - 正在初始化driver
+2022-03-17 16:25:11,331 INFO [root] [base.py (base_send:26] - 正在输入：13911111111
+2022-03-17 16:25:11,331 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(2) > div > div > input')
+2022-03-17 16:25:11,430 INFO [root] [base.py (base_send:26] - 正在输入：246810
+2022-03-17 16:25:11,430 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(3) > div > div > input')
+2022-03-17 16:25:13,510 INFO [root] [base.py (base_click:34] - 正在点击：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 16:25:13,510 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 16:25:20,574 INFO [root] [base.py (base_get_text:40] - 正在获取文本
+2022-03-17 16:25:20,574 INFO [root] [base.py (base_find:20] - 正在查找元素：('xpath', '/html/body/div[1]/section/section/header/div/span/span')
+2022-03-17 16:25:20,615 ERROR [root] [base.py (base_get_img:45] - 断言错误，正在截图写入报告
+2022-03-17 16:27:37,224 INFO [root] [base.py (__init__:14] - 正在初始化driver
+2022-03-17 16:27:37,225 INFO [root] [base.py (base_send:26] - 正在输入：13911111111
+2022-03-17 16:27:37,225 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(2) > div > div > input')
+2022-03-17 16:27:37,320 INFO [root] [base.py (base_send:26] - 正在输入：246810
+2022-03-17 16:27:37,321 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(3) > div > div > input')
+2022-03-17 16:27:39,409 INFO [root] [base.py (base_click:34] - 正在点击：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 16:27:39,409 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 16:27:46,471 INFO [root] [base.py (base_get_text:40] - 正在获取文本
+2022-03-17 16:27:46,471 INFO [root] [base.py (base_find:20] - 正在查找元素：('xpath', '/html/body/div[1]/section/section/header/div/span/span')
+2022-03-17 16:27:46,508 ERROR [root] [base.py (base_get_img:45] - 断言错误，正在截图写入报告
+2022-03-17 16:29:57,259 INFO [root] [base.py (__init__:14] - 正在初始化driver
+2022-03-17 16:29:57,260 INFO [root] [base.py (base_send:26] - 正在输入：13911111111
+2022-03-17 16:29:57,260 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(2) > div > div > input')
+2022-03-17 16:29:57,371 INFO [root] [base.py (base_send:26] - 正在输入：246810
+2022-03-17 16:29:57,371 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(3) > div > div > input')
+2022-03-17 16:29:59,458 INFO [root] [base.py (base_click:34] - 正在点击：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 16:29:59,458 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 16:30:06,509 INFO [root] [base.py (base_get_text:40] - 正在获取文本
+2022-03-17 16:30:06,510 INFO [root] [base.py (base_find:20] - 正在查找元素：('xpath', '/html/body/div[1]/section/section/header/div/span/span')
+2022-03-17 16:30:06,547 ERROR [root] [base.py (base_get_img:45] - 断言错误，正在截图写入报告
+2022-03-17 16:30:44,448 INFO [root] [base.py (__init__:14] - 正在初始化driver
+2022-03-17 16:30:44,450 INFO [root] [base.py (base_send:26] - 正在输入：13911111111
+2022-03-17 16:30:44,450 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(2) > div > div > input')
+2022-03-17 16:30:44,552 INFO [root] [base.py (base_send:26] - 正在输入：246810
+2022-03-17 16:30:44,552 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(3) > div > div > input')
+2022-03-17 16:30:46,639 INFO [root] [base.py (base_click:34] - 正在点击：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 16:30:46,639 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 16:30:53,703 INFO [root] [base.py (base_get_text:40] - 正在获取文本
+2022-03-17 16:30:53,703 INFO [root] [base.py (base_find:20] - 正在查找元素：('xpath', '/html/body/div[1]/section/section/header/div/span/span')
+2022-03-17 16:30:53,738 ERROR [root] [base.py (base_get_img:45] - 断言错误，正在截图写入报告
+2022-03-17 16:35:02,170 INFO [root] [base.py (__init__:14] - 正在初始化driver
+2022-03-17 16:35:02,171 INFO [root] [base.py (base_send:26] - 正在输入：13911111111
+2022-03-17 16:35:02,171 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(2) > div > div > input')
+2022-03-17 16:35:02,268 INFO [root] [base.py (base_send:26] - 正在输入：246810
+2022-03-17 16:35:02,268 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(3) > div > div > input')
+2022-03-17 16:35:04,351 INFO [root] [base.py (base_click:34] - 正在点击：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 16:35:04,351 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 16:35:11,423 INFO [root] [base.py (base_get_text:40] - 正在获取文本
+2022-03-17 16:35:11,423 INFO [root] [base.py (base_find:20] - 正在查找元素：('xpath', '/html/body/div[1]/section/section/header/div/span/span')
+2022-03-17 16:35:11,448 ERROR [root] [base.py (base_get_img:45] - 断言错误，正在截图写入报告
+2022-03-17 16:36:48,857 INFO [root] [base.py (__init__:14] - 正在初始化driver
+2022-03-17 16:36:48,858 INFO [root] [base.py (base_send:26] - 正在输入：13911111111
+2022-03-17 16:36:48,859 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(2) > div > div > input')
+2022-03-17 16:37:07,910 INFO [root] [base.py (__init__:14] - 正在初始化driver
+2022-03-17 16:37:07,911 INFO [root] [base.py (base_send:26] - 正在输入：13911111111
+2022-03-17 16:37:07,911 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(2) > div > div > input')
+2022-03-17 16:37:08,010 INFO [root] [base.py (base_send:26] - 正在输入：246810
+2022-03-17 16:37:08,010 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(3) > div > div > input')
+2022-03-17 16:37:10,090 INFO [root] [base.py (base_click:34] - 正在点击：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 16:37:10,090 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 16:37:17,138 INFO [root] [base.py (base_get_text:40] - 正在获取文本
+2022-03-17 16:37:17,139 INFO [root] [base.py (base_find:20] - 正在查找元素：('xpath', '/html/body/div[1]/section/section/header/div/span/span')
+2022-03-17 16:37:18,193 ERROR [root] [base.py (base_get_img:45] - 断言错误，正在截图写入报告
+2022-03-17 16:39:50,569 INFO [root] [base.py (__init__:14] - 正在初始化driver
+2022-03-17 16:39:50,571 INFO [root] [base.py (base_send:26] - 正在输入：13911111111
+2022-03-17 16:39:50,571 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(2) > div > div > input')
+2022-03-17 16:39:50,664 INFO [root] [base.py (base_send:26] - 正在输入：246810
+2022-03-17 16:39:50,664 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(3) > div > div > input')
+2022-03-17 16:39:52,756 INFO [root] [base.py (base_click:34] - 正在点击：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 16:39:52,756 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 16:39:59,816 INFO [root] [base.py (base_get_text:40] - 正在获取文本
+2022-03-17 16:39:59,817 INFO [root] [base.py (base_find:20] - 正在查找元素：('xpath', '/html/body/div[1]/section/section/header/div/span/span')
+2022-03-17 16:39:59,835 ERROR [root] [base.py (base_get_img:45] - 断言错误，正在截图写入报告
+2022-03-17 16:53:52,843 INFO [root] [base.py (__init__:14] - 正在初始化driver
+2022-03-17 16:53:52,845 INFO [root] [base.py (base_send:26] - 正在输入：13911111111
+2022-03-17 16:53:52,846 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(2) > div > div > input')
+2022-03-17 16:53:52,948 INFO [root] [base.py (base_send:26] - 正在输入：246810
+2022-03-17 16:53:52,948 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(3) > div > div > input')
+2022-03-17 16:53:55,032 INFO [root] [base.py (base_click:34] - 正在点击：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 16:53:55,032 INFO [root] [base.py (base_find:20] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 16:54:02,081 INFO [root] [base.py (base_get_text:40] - 正在获取文本
+2022-03-17 16:54:02,081 INFO [root] [base.py (base_find:20] - 正在查找元素：('xpath', '/html/body/div[1]/section/section/header/div/span/span')
+2022-03-17 16:54:02,108 ERROR [root] [base.py (base_get_img:45] - 断言错误，正在截图写入报告
+2022-03-17 17:14:47,970 INFO [root] [base.py (__init__:13] - 正在初始化driver
+2022-03-17 17:14:47,970 INFO [root] [base.py (base_send:25] - 正在输入：13911111111
+2022-03-17 17:14:47,971 INFO [root] [base.py (base_find:19] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(2) > div > div > input')
+2022-03-17 17:14:48,067 INFO [root] [base.py (base_send:25] - 正在输入：246810
+2022-03-17 17:14:48,067 INFO [root] [base.py (base_find:19] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(3) > div > div > input')
+2022-03-17 17:14:50,160 INFO [root] [base.py (base_click:33] - 正在点击：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 17:14:50,160 INFO [root] [base.py (base_find:19] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 17:14:57,211 INFO [root] [base.py (base_get_text:39] - 正在获取文本
+2022-03-17 17:14:57,211 INFO [root] [base.py (base_find:19] - 正在查找元素：('xpath', '/html/body/div[1]/section/section/header/div/span/span')
+2022-03-17 17:14:57,243 ERROR [root] [base.py (base_get_img:44] - 断言错误，正在截图写入报告
+2022-03-17 17:15:48,579 INFO [root] [base.py (__init__:13] - 正在初始化driver
+2022-03-17 17:15:48,581 INFO [root] [base.py (base_send:25] - 正在输入：13911111111
+2022-03-17 17:15:48,581 INFO [root] [base.py (base_find:19] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(2) > div > div > input')
+2022-03-17 17:15:48,679 INFO [root] [base.py (base_send:25] - 正在输入：246810
+2022-03-17 17:15:48,679 INFO [root] [base.py (base_find:19] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(3) > div > div > input')
+2022-03-17 17:15:50,770 INFO [root] [base.py (base_click:33] - 正在点击：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 17:15:50,770 INFO [root] [base.py (base_find:19] - 正在查找元素：('css selector', '#app > div > div > form > div:nth-child(5) > div > button')
+2022-03-17 17:15:57,820 INFO [root] [base.py (base_get_text:39] - 正在获取文本
+2022-03-17 17:15:57,821 INFO [root] [base.py (base_find:19] - 正在查找元素：('xpath', '/html/body/div[1]/section/section/header/div/span/span')

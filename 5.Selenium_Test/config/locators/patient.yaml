@@ -1,0 +1,83 @@
+finetool_login:
+  user_name:
+    by: xpath
+    value: //input[@id='username']
+  password:
+    by: xpath
+    value: //input[@id='password']
+  user_agreement:
+    by: xpath
+    value: //*[@id="root"]/div/div[2]/div/div[2]/form/div[4]/div[1]/label/span[1]/input
+  submit:
+    by: xpath
+    value: //button[@type='submit']
+
+
+finetool_patient:
+  select_patient_name:
+    by: xpath
+    value: (//input[@id='name'])[1]
+  select_patient_telephone:
+    by: xpath
+    value: (//input[@id='telephone'])[1]
+  select_patient_gender_all:
+    by: xpath
+    value: (//div[@class='ant-segmented-item-label'])[1]
+  select_patient_gender_man:
+    by: xpath
+    value: (//div[@class='ant-segmented-item-label'])[2]
+  select_patient_gender_woman:
+    by: xpath
+    value: (//div[@class='ant-segmented-item-label'])[3]
+  select_patient_btn:
+    by: xpath
+    value: (//button[@class='ant-btn css-xbngoj css-var-r0 ant-btn-default ant-btn-color-default ant-btn-variant-outlined mr-[8px]'])[1]
+  patient_list:
+    by: class
+    value: ant-table-row ant-table-row-level-0
+  create_patient:
+    by: xpath
+    value: //span[contains(text(),'新 建')]
+  name:
+    by: xpath
+    value: //div[@class='ant-col ant-col-20 ant-form-item-control css-1pqv9x8']//input[@id='name']
+  birthday:
+    by: xpath
+    value: //input[@id='dateOfBirth']
+  phone:
+    by: xpath
+    value: //div[@class='ant-col ant-col-20 ant-form-item-control css-1pqv9x8']//input[@id='telephone']
+  gender_man: 
+    by: xpath
+    value: //div[@class='ant-col ant-col-20 ant-form-item-control css-1pqv9x8']//input[@value='1']
+  gender_woman:
+    by: xpath
+    value: //div[@class='ant-col ant-col-20 ant-form-item-control css-1pqv9x8']//input[@value='2']
+  remark:
+    by: xpath
+    value: //textarea[@id='desc']
+  confirm:
+    by: xpath
+    value: //button[@class='ant-btn css-1pqv9x8 ant-btn-primary ant-btn-color-primary ant-btn-variant-solid']
+  cancel:
+    by: xpath
+    value: //button[@class='ant-btn css-1pqv9x8 ant-btn-default ant-btn-color-default ant-btn-variant-outlined']
+  name_help:
+    by: css
+    value: div[id='name_help'] div[class='ant-form-item-explain-error']
+  birth_help:
+    by: css
+    value: div[id='dateOfBirth_help'] div[class='ant-form-item-explain-error']
+  telephone_help:
+    by: css
+    value: div[id='telephone_help'] div[class='ant-form-item-explain-error']
+  gender_help:
+    by: css
+    value: div[id='gender_help'] div[class='ant-form-item-explain-error']
+  alert_info:
+    by: xpath
+    value: //span[contains(text(),'新增患者成功')]
+  back_to_home:
+    by: xpath
+    value: //div[@class='_modelDataList_1speo_16']//button[1]
+  

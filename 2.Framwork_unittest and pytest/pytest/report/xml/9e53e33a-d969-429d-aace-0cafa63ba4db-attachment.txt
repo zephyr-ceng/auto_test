@@ -1,0 +1,2 @@
+INFO     root:test_case.py:22 info
+ERROR    root:test_case.py:23 error
