@@ -10,5 +10,4 @@ AutoTest_Py
 ├─ 6.selenium_demo # selenium 快速项目demo
 ├─ note # 笔记
 └─ README.md
-
 ```
