@@ -1,0 +1,50 @@
+{
+  "查询投票结果" : {
+    "transaction" : "查询投票结果",
+    "sampleCount" : 3800,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 260.44789473684193,
+    "medianResTime" : 258.0,
+    "minResTime" : 243.0,
+    "maxResTime" : 920.0,
+    "pct1ResTime" : 272.0,
+    "pct2ResTime" : 276.0,
+    "pct3ResTime" : 286.0,
+    "throughput" : 6.899995460529302,
+    "receivedKBytesPerSec" : 4.009274706069272,
+    "sentKBytesPerSec" : 0.9366204775523174
+  },
+  "Total" : {
+    "transaction" : "Total",
+    "sampleCount" : 57562,
+    "errorCount" : 1035,
+    "errorPct" : 1.7980613,
+    "meanResTime" : 1886.580330773761,
+    "medianResTime" : 1050.0,
+    "minResTime" : 243.0,
+    "maxResTime" : 57509.0,
+    "pct1ResTime" : 2147.9000000000015,
+    "pct2ResTime" : 3114.0,
+    "pct3ResTime" : 50245.990000000005,
+    "throughput" : 61.97732673384591,
+    "receivedKBytesPerSec" : 40.81817254765499,
+    "sentKBytesPerSec" : 15.524422660372604
+  },
+  "创建可投票选项" : {
+    "transaction" : "创建可投票选项",
+    "sampleCount" : 53762,
+    "errorCount" : 1035,
+    "errorPct" : 1.9251516,
+    "meanResTime" : 2001.5184516945067,
+    "medianResTime" : 1050.0,
+    "minResTime" : 938.0,
+    "maxResTime" : 57509.0,
+    "pct1ResTime" : 2147.9000000000015,
+    "pct2ResTime" : 3114.0,
+    "pct3ResTime" : 50245.990000000005,
+    "throughput" : 57.885845520743274,
+    "receivedKBytesPerSec" : 38.44079820996351,
+    "sentKBytesPerSec" : 14.969036050390898
+  }
+}
