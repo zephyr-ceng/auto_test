@@ -1,0 +1,9 @@
+[32mINFO    [0m baidu_test:logger.py:65 Started chromium browser (headless=False)
+[32mINFO    [0m baidu_test:logger.py:65 Read YAML file: data\baidu_page.yaml
+[32mINFO    [0m baidu_test:logger.py:65 Typed text into //*[@id="chat-textarea"]: selenium
+[32mINFO    [0m baidu_test:logger.py:65 Sent keys to //*[@id="chat-textarea"]: Enter
+[32mINFO    [0m baidu_test:logger.py:65 Search for 'selenium' returned 3 results
+[32mINFO    [0m baidu_test:logger.py:65 Closed page
+[32mINFO    [0m baidu_test:logger.py:65 Closed context
+[32mINFO    [0m baidu_test:logger.py:65 Closed browser
+[32mINFO    [0m baidu_test:logger.py:65 Stopped Playwright

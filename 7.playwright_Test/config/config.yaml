@@ -1,0 +1,4 @@
+# 框架配置示例
+log_dir: logs/log
+environment: dev
+base_url: http://localhost:8000

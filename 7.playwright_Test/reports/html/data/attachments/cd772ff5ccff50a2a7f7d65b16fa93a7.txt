@@ -1,0 +1,9 @@
+2026-03-13 16:31:51 [INFO] baidu_test - Started chromium browser (headless=True)
+2026-03-13 16:31:51 [INFO] baidu_test - Read YAML file: data\baidu_page.yaml
+2026-03-13 16:31:52 [INFO] baidu_test - Typed text into //*[@id="chat-textarea"]: selenium
+2026-03-13 16:31:52 [INFO] baidu_test - Sent keys to //*[@id="chat-textarea"]: Enter
+2026-03-13 16:31:54 [INFO] baidu_test - Search for 'selenium' returned 3 results
+2026-03-13 16:31:56 [INFO] baidu_test - Closed page
+2026-03-13 16:31:56 [INFO] baidu_test - Closed context
+2026-03-13 16:31:56 [INFO] baidu_test - Closed browser
+2026-03-13 16:31:56 [INFO] baidu_test - Stopped Playwright

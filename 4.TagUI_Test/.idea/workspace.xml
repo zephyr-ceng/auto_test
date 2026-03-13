@@ -4,146 +4,52 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1a8460ea-a5d2-43b3-beda-58433071c4d2" name="更改" comment="新建创建手术设计的流程">
-      <change afterPath="$PROJECT_DIR$/ele.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+    <list default="true" id="cc66c8ed-1a34-42df-893e-f1690cde5f4c" name="更改" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ele.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/logs/log/design.log" beforeDir="false" afterPath="$PROJECT_DIR$/logs/log/design.log" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/logs/log/yaml.log" beforeDir="false" afterPath="$PROJECT_DIR$/logs/log/yaml.log" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tagUI/create_design.py" beforeDir="false" afterPath="$PROJECT_DIR$/tagUI/create_design.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.vscode/settings.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../6.selenium_demo/.idea/material_theme_project_new.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../6.selenium_demo/.idea/material_theme_project_new.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../6.selenium_demo/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../6.selenium_demo/.idea/vcs.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
-  <component name="FileTemplateManagerImpl">
-    <option name="RECENT_TEMPLATES">
-      <list>
-        <option value="Python Script" />
-        <option value="HTML File" />
-      </list>
-    </option>
-  </component>
   <component name="Git.Settings">
-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="ProjectErrors" />
   </component>
   <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
   &quot;associatedIndex&quot;: 2
 }</component>
-  <component name="ProjectId" id="38pnqrf7wxUtRpEWwn5ht0nzSZw" />
+  <component name="ProjectId" id="3ApyITtklrI9p5GcxoyUoIrkwmS" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Python 测试.tests.test_create_Patient.TestPatient 的 Python 测试.executor&quot;: &quot;Run&quot;,
-    &quot;Python 测试.tests.test_create_Patient.TestPatient.test_create_Patient_null 的 Python 测试.executor&quot;: &quot;Run&quot;,
-    &quot;Python 测试.tests.test_create_Patient.TestPatient.test_create_patient 的 Python 测试.executor&quot;: &quot;Run&quot;,
-    &quot;Python 测试.tests.test_create_Patient.TestPatient.test_create_patient_invalid 的 Python 测试.executor&quot;: &quot;Run&quot;,
-    &quot;Python 测试.tests.test_create_Patient.TestPatient.test_delete_patient 的 Python 测试.executor&quot;: &quot;Run&quot;,
-    &quot;Python 测试.tests.test_create_Patient.TestPatient.test_edit_patient_info 的 Python 测试.executor&quot;: &quot;Run&quot;,
-    &quot;Python 测试.tests.test_create_Patient.TestPatient.test_edit_patient_info_effective 的 Python 测试.executor&quot;: &quot;Run&quot;,
-    &quot;Python 测试.tests.test_create_Patient.TestPatient.test_edit_patient_info_invalid 的 Python 测试.executor&quot;: &quot;Run&quot;,
-    &quot;Python 测试.tests.test_create_Patient.TestPatient.test_page_show_patient 的 Python 测试.executor&quot;: &quot;Run&quot;,
-    &quot;Python 测试.tests.test_create_Patient.TestPatient.test_select_patient 的 Python 测试.executor&quot;: &quot;Run&quot;,
-    &quot;Python 测试.tests.test_create_Patient.TestPatient.test_select_patient_like 的 Python 测试.executor&quot;: &quot;Run&quot;,
-    &quot;Python 测试.tests.test_create_Patient.TestPatient.test_select_patient_precise 的 Python 测试.executor&quot;: &quot;Run&quot;,
-    &quot;Python.create_design.executor&quot;: &quot;Run&quot;,
-    &quot;Python.csv_manager.executor&quot;: &quot;Run&quot;,
-    &quot;Python.patient_manager.executor&quot;: &quot;Run&quot;,
-    &quot;Python.random_value.executor&quot;: &quot;Run&quot;,
-    &quot;Python.user_login.executor&quot;: &quot;Run&quot;,
-    &quot;Python.yaml_manager.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;dev&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python 测试.tests.test_create_Patient.TestPatient.test_page_show_patient 的 Python 测试.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "dev",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
-  <component name="RunManager" selected="Python.create_design">
-    <configuration name="create_design" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
-      <module name="TagUI_visualization" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <envs>
-        <env name="PYTHONUNBUFFERED" value="1" />
-      </envs>
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/tagUI" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/tagUI/create_design.py" />
-      <option name="PARAMETERS" value="" />
-      <option name="SHOW_COMMAND_LINE" value="false" />
-      <option name="EMULATE_TERMINAL" value="false" />
-      <option name="MODULE_MODE" value="false" />
-      <option name="REDIRECT_INPUT" value="false" />
-      <option name="INPUT_FILE" value="" />
-      <method v="2" />
-    </configuration>
-    <configuration name="main" type="PythonConfigurationType" factoryName="Python" nameIsGenerated="true">
-      <module name="TagUI_Demo" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <envs>
-        <env name="PYTHONUNBUFFERED" value="1" />
-      </envs>
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/main.py" />
-      <option name="PARAMETERS" value="" />
-      <option name="SHOW_COMMAND_LINE" value="false" />
-      <option name="EMULATE_TERMINAL" value="false" />
-      <option name="MODULE_MODE" value="false" />
-      <option name="REDIRECT_INPUT" value="false" />
-      <option name="INPUT_FILE" value="" />
-      <method v="2" />
-    </configuration>
-    <configuration name="user_login" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
-      <module name="TagUI_visualization" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <envs>
-        <env name="PYTHONUNBUFFERED" value="1" />
-      </envs>
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/tagUI" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/tagUI/user_login.py" />
-      <option name="PARAMETERS" value="" />
-      <option name="SHOW_COMMAND_LINE" value="false" />
-      <option name="EMULATE_TERMINAL" value="false" />
-      <option name="MODULE_MODE" value="false" />
-      <option name="REDIRECT_INPUT" value="false" />
-      <option name="INPUT_FILE" value="" />
-      <method v="2" />
-    </configuration>
-    <configuration name="tests.test_create_Patient.TestPatient.test_edit_patient_info 的 Python 测试" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
+}]]></component>
+  <component name="RunManager">
+    <configuration name="tests.test_create_Patient.TestPatient.test_page_show_patient 的 Python 测试" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
       <module name="TagUI_visualization" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -155,49 +61,13 @@
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
       <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;tests.test_create_Patient.TestPatient.test_edit_patient_info&quot;" />
-      <option name="_new_targetType" value="&quot;PYTHON&quot;" />
-      <method v="2" />
-    </configuration>
-    <configuration name="tests.test_create_Patient.TestPatient.test_edit_patient_info_effective 的 Python 测试" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
-      <module name="TagUI_visualization" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;tests.test_create_Patient.TestPatient.test_edit_patient_info_effective&quot;" />
-      <option name="_new_targetType" value="&quot;PYTHON&quot;" />
-      <method v="2" />
-    </configuration>
-    <configuration name="tests.test_create_Patient.TestPatient.test_edit_patient_info_invalid 的 Python 测试" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
-      <module name="TagUI_visualization" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;tests.test_create_Patient.TestPatient.test_edit_patient_info_invalid&quot;" />
+      <option name="_new_target" value="&quot;tests.test_create_Patient.TestPatient.test_page_show_patient&quot;" />
       <option name="_new_targetType" value="&quot;PYTHON&quot;" />
       <method v="2" />
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Python.create_design" />
-        <item itemvalue="Python.user_login" />
-        <item itemvalue="Python 测试.tests.test_create_Patient.TestPatient.test_edit_patient_info_effective 的 Python 测试" />
-        <item itemvalue="Python 测试.tests.test_create_Patient.TestPatient.test_edit_patient_info_invalid 的 Python 测试" />
-        <item itemvalue="Python 测试.tests.test_create_Patient.TestPatient.test_edit_patient_info 的 Python 测试" />
+        <item itemvalue="Python 测试.tests.test_create_Patient.TestPatient.test_page_show_patient 的 Python 测试" />
       </list>
     </recent_temporary>
   </component>
@@ -211,45 +81,21 @@
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="默认任务">
-      <changelist id="1a8460ea-a5d2-43b3-beda-58433071c4d2" name="更改" comment="" />
-      <created>1769505574349</created>
+      <changelist id="cc66c8ed-1a34-42df-893e-f1690cde5f4c" name="更改" comment="" />
+      <created>1773303727525</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1769505574349</updated>
-      <workItem from="1769505576995" duration="258000" />
-      <workItem from="1769571324764" duration="2554000" />
-      <workItem from="1769580800329" duration="21128000" />
-      <workItem from="1769667534135" duration="10912000" />
-      <workItem from="1770108548143" duration="50402000" />
-      <workItem from="1770690487336" duration="18469000" />
-      <workItem from="1770867240960" duration="8898000" />
-      <workItem from="1770892311380" duration="270000" />
-      <workItem from="1770892898141" duration="1586000" />
-      <workItem from="1771899320405" duration="15119000" />
+      <updated>1773303727525</updated>
+      <workItem from="1773303730062" duration="2000" />
+      <workItem from="1773303761433" duration="110000" />
+      <workItem from="1773303898748" duration="2552000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
-  <component name="Vcs.Log.Tabs.Properties">
-    <option name="TAB_STATES">
-      <map>
-        <entry key="MAIN">
-          <value>
-            <State />
-          </value>
-        </entry>
-      </map>
-    </option>
-  </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/TagUI_visualization$yaml_manager.coverage" NAME="yaml_manager 覆盖结果" MODIFIED="1769595230006" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/utils" />
-    <SUITE FILE_PATH="coverage/TagUI_visualization$user_login.coverage" NAME="user_login 覆盖结果" MODIFIED="1770886311896" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tagUI" />
-    <SUITE FILE_PATH="coverage/TagUI_visualization$create_design.coverage" NAME="create_design 覆盖结果" MODIFIED="1771918907947" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tagUI" />
-    <SUITE FILE_PATH="coverage/TagUI_visualization$random_value.coverage" NAME="random_value 覆盖结果" MODIFIED="1769658259841" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/utils" />
-    <SUITE FILE_PATH="coverage/TagUI_visualization$csv_manager.coverage" NAME="csv_manager 覆盖结果" MODIFIED="1770185589814" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/utils" />
-    <SUITE FILE_PATH="coverage/TagUI_visualization$patient_manager.coverage" NAME="patient_manager 覆盖结果" MODIFIED="1770370665352" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/tagUI" />
-    <SUITE FILE_PATH="coverage/TagUI_visualization$.coverage" NAME=" 覆盖结果" MODIFIED="1770716061715" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/4_TagUI_Test$.coverage" NAME=" 覆盖结果" MODIFIED="1773398653846" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>
