@@ -1,3 +1,0 @@
-2026-03-13 11:10:32 [INFO] test_logger - This is an INFO message
-2026-03-13 11:10:32 [WARNING] test_logger - This is a WARNING message
-2026-03-13 11:10:32 [ERROR] test_logger - This is an ERROR message

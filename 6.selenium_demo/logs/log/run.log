@@ -1,3 +1,0 @@
-2026-02-11 16:49:22 | INFO | [run] | [logger_manager.py:info:77] | 这是个info
-2026-02-11 16:49:22 | ERROR | [run] | [logger_manager.py:error:92] | 这是个error
-2026-02-11 16:49:22 | WARNING | [run] | [logger_manager.py:warning:81] | 这是个warning
