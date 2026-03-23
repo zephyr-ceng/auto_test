@@ -1,0 +1,22 @@
+# Git 提交备注：项目运行产生的缓存文件与日志文件不提交
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Test/runtime cache
+.pytest_cache/
+.cache/
+
+# Logs
+logs/
+*.log
+
+# IDE
+.idea/
+.vscode/
+
+# Local AI/editor metadata
+.codex/
+.cursor/

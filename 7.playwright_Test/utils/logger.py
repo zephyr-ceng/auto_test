@@ -53,12 +53,7 @@ class Logger:
 			fh.setLevel(level)
 			fh.setFormatter(fmt)
 
-			sh = logging.StreamHandler()
-			sh.setLevel(level)
-			sh.setFormatter(fmt)
-
 			self._logger.addHandler(fh)
-			self._logger.addHandler(sh)
 
 	def info(self, msg: str, *args, **kwargs) -> None:
 		"""记录 info 级别日志"""
