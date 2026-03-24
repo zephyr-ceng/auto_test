@@ -1,36 +1,3 @@
-""" import subprocess
-import sys
-from pathlib import Path
-
-
-def run():
-    project_root = Path(__file__).resolve().parent
-    reports_dir = project_root / "reports"
-    # ensure reports dir exists
-    reports_dir.mkdir(parents=True, exist_ok=True)
-
-    # Run pytest and collect allure results into reports_dir
-    ret = subprocess.run([sys.executable, "-m", "pytest", "-q", "--alluredir", str(reports_dir)])
-    if ret.returncode != 0:
-        print("pytest failed, not generating report")
-        sys.exit(ret.returncode)
-
-    # Generate Allure HTML report (requires allure CLI installed)
-    html_out = reports_dir / "html"
-    try:
-        # Allure v3: pass results dir and use --output/-o for destination; --clean may not be supported
-        gen = subprocess.run(["allure", "generate", str(reports_dir), "-o", str(html_out)], check=True)
-        print(f"Allure report generated at: {html_out}")
-    except FileNotFoundError:
-        print("Allure CLI not found. Install it to generate HTML report (https://docs.qameta.io/allure/)")
-    except subprocess.CalledProcessError as e:
-        print(f"Allure generation failed: {e}")
-
-
-if __name__ == "__main__":
-    run()
-
- """
 import subprocess
 import sys
 import shutil

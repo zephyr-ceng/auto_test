@@ -1,4 +1,4 @@
-# 框架配置示例
-log_dir: logs/log
-environment: dev
-base_url: http://localhost:8000
+username: "admin"
+password: "fyton@202602"
+cookies_write_time: '2026-03-24 14:41:22'
+cookies: [{name: session, value: 667c477c-219e-45fe-9b6e-e0fe0059ebc4, domain: tars.finetool.cn, path: /, expires: 1775630481.396334, httpOnly: false, secure: true, sameSite: None}]

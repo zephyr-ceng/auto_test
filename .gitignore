@@ -1,4 +1,4 @@
-# Git 提交备注：项目运行产生的缓存文件与日志文件不提交
+# Git 锟结交锟斤拷注锟斤拷锟斤拷目锟斤拷锟叫诧拷锟斤拷锟侥伙拷锟斤拷锟侥硷拷锟斤拷锟斤拷志锟侥硷拷锟斤拷锟结交
 
 # Python cache
 __pycache__/
@@ -20,3 +20,9 @@ logs/
 # Local AI/editor metadata
 .codex/
 .cursor/
+
+# reports
+7.playwright_Test/reports/
+7.playwright_Test/reports/
+
+

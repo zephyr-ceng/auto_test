@@ -16,8 +16,7 @@ class BaiduPage(BasePage):
         self._load_locators()
 
     def _load_locators(self):
-        ym = YamlManager(self.logger)
-        cfg = ym.read(self.yaml_path)
+        cfg = YamlManager(self.logger).read(self.yaml_path)
         if not cfg:
             raise RuntimeError(f"Failed to load locators from {self.yaml_path}")
         self.search_input = cfg.get("search_input")

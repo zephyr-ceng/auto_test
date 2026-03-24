@@ -2,6 +2,7 @@ import csv
 import os
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence
+from utils.random_manager import RandomManager
 
 
 class CSVManager:
@@ -91,17 +92,36 @@ class CSVManager:
 
 
 if __name__ == "__main__":
-    manager = CSVManager("login_test_data.csv")
-    manager.append_row(
-        values=[1,False,'demo','123','该账号未注册，请联系管理员'],
-        fieldnames=['序号','是否有效','账号','密码','预期结果'])
+    # manager = CSVManager("login_test_data.csv")
+    # manager.append_row(
+    #     values=[1,False,'demo','123','该账号未注册，请联系管理员'],
+    #     fieldnames=['序号','是否有效','账号','密码','预期结果'])
+    # data = [
+    #     [2,False,'','123','请输入用户名!'],
+    #     [3,False,'demo','','请输入密码！'],
+    #     [4,False,'','',"请输入用户名!;请输入密码!"]
+    # ]
+    # for row in data:
+    #     manager.append_row(row)
+    csv_manager = CSVManager('patients_test_date.csv')
+    random_manager = RandomManager()
+    csv_manager.append_row(
+        values=[1, False, '', '', '', '', '', '请填写患者姓名'],
+        fieldnames=['序号', '是否有效', '姓名', '生日', '电话', '性别', '备注', '预期结果'])
     data = [
-        [2,False,'','123','请输入用户名!'],
-        [3,False,'demo','','请输入密码！'],
-        [4,False,'','',"请输入用户名!;请输入密码!"]
+        [2, False, '这是一个超过十字符的文本', '', '', '', '', '姓名最多输入10个字符'],
+        [3, False, random_manager.random_chinese_name(), '', random_manager.random_common_chars(3), '', '',
+         '手机号格式错误！'],
+        [5, False, random_manager.random_chinese_name(), '', random_manager.random_digits(10), '', '',
+         '手机号格式错误！'],
+        [6, False, random_manager.random_chinese_name(), '', random_manager.random_digits(12), '', '',
+         '手机号格式错误！'],
+        [6, False, random_manager.random_chinese_name(), '', random_manager.random_phone(), '',
+         random_manager.random_common_chars(151), '备注最多150字'],
+        # [6, True, random_manager.random_chinese_name(), '', random_manager.random_phone(), '', random_manager.random_common_chars(20), '创建成功'],
     ]
     for row in data:
-        manager.append_row(row)
+        csv_manager.append_row(row)
 
-    for case in manager.read_csv():
+    for case in csv_manager.read_csv():
         print(case)

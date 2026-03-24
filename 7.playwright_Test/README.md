@@ -67,3 +67,53 @@ ui-automation-framework
 3. 在 `core`/`pages`/`tests` 中添加基础实现与示例用例，并运行一次 pytest 验证。
 
 若需要，我可以按上述下一步逐项实现并运行一次本地验证（在 Windows PowerShell 环境下）。
+
+
+
+
+
+```
+Playwright_demo
+├─ config
+│  └─ config.yaml
+├─ core
+│  ├─ base_page.py
+│  ├─ browser_manager.py
+│  └─ __pycache__
+│     ├─ base_page.cpython-313.pyc
+│     └─ browser_manager.cpython-313.pyc
+├─ data
+│  ├─ baidu_page.yaml
+│  ├─ login_data.yaml
+│  ├─ patients_data.yaml
+│  └─ test_data
+│     ├─ login_test_data.csv
+│     └─ patients_test_date.csv
+├─ logs
+│  ├─ log
+│  │  ├─ baidu_test.log
+│  │  ├─ login_test.log
+│  │  └─ patients_test.log
+│  └─ screenshots
+├─ pages
+│  ├─ baidu_page.py
+│  ├─ login_page.py
+│  ├─ patients_page.py
+│  └─ __pycache__
+│     ├─ baidu_page.cpython-313.pyc
+│     ├─ login_page.cpython-313.pyc
+│     └─ patients_page.cpython-313.pyc
+├─ README.md
+├─reports
+├─ run_tests.py
+├─ tests
+│  ├─ test_baidu_page.py
+│  ├─ test_login_page.py
+│  ├─ test_patients_page.py
+├─ utils
+│  ├─ csv_manager.py
+│  ├─ logger.py
+│  ├─ random_manager.py
+│  ├─ yaml_reader.py
+
+```

@@ -1,0 +1,11 @@
+url: 'https://x.finetool.cn/surgicalDesignList'
+locators:
+  new_patient_button: "button:has-text('新建患者')"
+  name: "[role='dialog'] #name"
+  birthday: "[role='dialog'] #dateOfBirth"
+  phone: "[role='dialog'] #telephone"
+  gender_male: "[role='dialog'] .ant-form-item:has(label:has-text('性别')) .ant-segmented-item:has-text('男性')"
+  gender_female: "[role='dialog'] .ant-form-item:has(label:has-text('性别')) .ant-segmented-item:has-text('女性')"
+  remark: "[role='dialog'] #desc"
+  submit: "[role='dialog'] button:has-text('确 定')"
+  form_error: "[role='dialog'] .ant-form-item-explain-error"
