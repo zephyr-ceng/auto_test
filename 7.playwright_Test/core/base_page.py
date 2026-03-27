@@ -2,85 +2,108 @@ from typing import Any, Optional
 
 
 class BasePage:
-	"""基础页面类（Playwright 风格），封装常用页面操作。
+    """Base page object helpers for Playwright sync API."""
 
-	说明：
-	- 使用 Playwright 同步 API（page.locator(selector)）作为底层定位方式；
-	- 初始化时传入 `driver`（Playwright 的 Page）和 `logger`；后续方法通过 `self.logger` 记录日志；
-	- 方法中的 `locator` 参数为字符串（selector 或 name），直接传入给 `page.locator()`。
-	"""
+    def __init__(self, driver: Any, logger: Optional[Any] = None):
+        self.driver = driver
+        self.logger = logger
 
-	def __init__(self, driver: Any, logger: Optional[Any] = None):
-		self.driver = driver
-		self.logger = logger
+    def _get_locator(self, selector: str):
+        if not isinstance(selector, str):
+            raise ValueError("selector must be a string for Playwright locator")
+        return self.driver.locator(selector)
 
-	def _get_locator(self, selector: str):
-		"""返回 Playwright 的 Locator 对象。"""
-		if not isinstance(selector, str):
-			raise ValueError("selector must be a string for Playwright locator")
-		return self.driver.locator(selector)
+    def click(self, selector: str) -> bool:
+        try:
+            self._get_locator(selector).click()
+            if self.logger:
+                self.logger.info(f"Clicked element: {selector}")
+            return True
+        except Exception as e:
+            if self.logger:
+                self.logger.error(f"Click failed for {selector}: {e}")
+            return False
 
-	def click(self, selector: str) -> bool:
-		"""点击元素。selector 为 Playwright 支持的选择器字符串。"""
-		try:
-			el = self._get_locator(selector)
-			el.click()
-			if self.logger:
-				self.logger.info(f"Clicked element: {selector}")
-			return True
-		except Exception as e:
-			if self.logger:
-				self.logger.error(f"Click failed for {selector}: {e}")
-			return False
+    def click_nth(self, selector: str, index: int = 0) -> bool:
+        """ 获取指定元素集合后，点击指定的子元素，从0开始 """
+        try:
+            if index < 0:
+                raise ValueError("index must be >= 0")
+            self._get_locator(selector).nth(index).click()
+            if self.logger:
+                self.logger.info(f"Clicked nth element: {selector}[{index}]")
+            return True
+        except Exception as e:
+            if self.logger:
+                self.logger.error(f"Click nth failed for {selector}[{index}]: {e}")
+            return False
 
-	def type_text(self, selector: str, text: str, clear_first: bool = True) -> bool:
-		"""在元素中输入文本。使用 Locator.fill() 来设置值。"""
-		try:
-			el = self._get_locator(selector)
-			if clear_first:
-				try:
-					el.fill("")
-				except Exception:
-					pass
-			el.fill(text)
-			if self.logger:
-				self.logger.info(f"Typed text into {selector}: {text}")
-			return True
-		except Exception as e:
-			if self.logger:
-				self.logger.error(f"Type text failed for {selector}: {e}")
-			return False
+    def click_by_text(self, selector: str, text: str) -> bool:
+        """ 获取指定元素集后，按文本过滤并点击第一个元素 """
+        try:
+            self._get_locator(selector).filter(has_text=text).first.click()
+            if self.logger:
+                self.logger.info(f"Clicked by text: {selector}, text={text}")
+            return True
+        except Exception as e:
+            if self.logger:
+                self.logger.error(f"Click by text failed for {selector}, text={text}: {e}")
+            return False
 
-	def send_keys(self, selector: str, keys: str) -> bool:
-		"""向元素发送按键（例如回车或组合键），使用 Locator.press()."""
-		try:
-			el = self._get_locator(selector)
-			el.press(keys)
-			if self.logger:
-				self.logger.info(f"Sent keys to {selector}: {keys}")
-			return True
-		except Exception as e:
-			if self.logger:
-				self.logger.error(f"Send keys failed for {selector}: {e}")
-			return False
+    def type_text(self, selector: str, text: str, clear_first: bool = True) -> bool:
+        """  """
+        try:
+            el = self._get_locator(selector)
+            if clear_first:
+                el.fill('')
+            el.fill(text)
+            if self.logger:
+                self.logger.info(f"Typed text into {selector}: {text}")
+            return True
+        except Exception as e:
+            if self.logger:
+                self.logger.error(f"Type text failed for {selector}: {e}")
+            return False
 
-	def get_alert_text(self, timeout: int = 5000, accept: bool = False) -> Optional[str]:
-		"""等待并获取弹窗文本（Dialog），timeout 毫秒。"""
-		try:
-			dialog = self.driver.wait_for_event("dialog", timeout=timeout)
-			text = dialog.message
-			if self.logger:
-				self.logger.info(f"Dialog text: {text}")
-			if accept:
-				try:
-					dialog.accept()
-					if self.logger:
-						self.logger.info("Dialog accepted")
-				except Exception as e:
-					if self.logger:
-						self.logger.error(f"Failed to accept dialog: {e}")
-			return text
-		except Exception as e:
-			if self.logger:
-				self.logger.error(f"Get dialog text failed: {e}")
-			return None
+    def send_keys(self, selector: str, keys: str) -> bool:
+        try:
+            self._get_locator(selector).press(keys)
+            if self.logger:
+                self.logger.info(f"Sent keys to {selector}: {keys}")
+            return True
+        except Exception as e:
+            if self.logger:
+                self.logger.error(f"Send keys failed for {selector}: {e}")
+            return False
+
+    def count_elements(self, selector: str) -> int:
+        """ 获取指定元素的元素数量 """
+        try:
+            count = self._get_locator(selector).count()
+            if self.logger:
+                self.logger.info(f"Count elements for {selector}: {count}")
+            return int(count)
+        except Exception as e:
+            if self.logger:
+                self.logger.error(f"Count elements failed for {selector}: {e}")
+            return 0
+
+    def get_alert_text(self, timeout: int = 5000, accept: bool = False) -> Optional[str]:
+        try:
+            dialog = self.driver.wait_for_event("dialog", timeout=timeout)
+            text = dialog.message
+            if self.logger:
+                self.logger.info(f"Dialog text: {text}")
+            if accept:
+                try:
+                    dialog.accept()
+                    if self.logger:
+                        self.logger.info("Dialog accepted")
+                except Exception as e:
+                    if self.logger:
+                        self.logger.error(f"Failed to accept dialog: {e}")
+            return text
+        except Exception as e:
+            if self.logger:
+                self.logger.error(f"Get dialog text failed: {e}")
+            return None

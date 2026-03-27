@@ -28,6 +28,8 @@ class BaiduPage(BasePage):
 
         - text: 搜索关键字字符串
         """
+        self.driver.goto("https://www.baidu.com")
+
         if not self.search_input:
             raise RuntimeError("search_input locator not configured")
 

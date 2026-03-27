@@ -47,9 +47,9 @@ def page():
 @allure.feature("Patients")
 class TestPatientsPage:
     @allure.story("Create Patient Invalid")
-    # @allure.title("Create patient with invalid input should show expected error")
     @pytest.mark.parametrize("case",[case for case in _prepare_patients_test_data() if case["是否有效"] == "False"])
     def test_create_patients_page(self, page, case):
+        """ 新建患者的错误提示信息验证 """
         allure.dynamic.title(f"测试用例{case['序号']}--{case['预期结果']}")
         name = case["姓名"]
         birthday = case["生日"]
@@ -57,13 +57,13 @@ class TestPatientsPage:
         gender = case["性别"]
         desc = case["备注"]
         expected = case["预期结果"]
-        message = page.create_patient(name, birthday, phone, gender, desc)
+        message = page.create_patient_invalid(name, birthday, phone, gender, desc)
         assert message == expected, f"实际结果:{message} != 预期结果:{expected}"
 
     @allure.story("Create Patient Success")
-    # @allure.title("Create patient successfully should stay on target page")
     @pytest.mark.parametrize("case",[case for case in _prepare_patients_test_data() if case["是否有效"] == "True"])
     def test_create_patient_success(self, page, case):
+        """ 新建患者验证 """
         allure.dynamic.title(f"测试用例{case['序号']}--{case['预期结果']}")
         name = case["姓名"]
         birthday = case["生日"]
@@ -71,5 +71,31 @@ class TestPatientsPage:
         gender = case["性别"]
         desc = case["备注"]
         expected = case["预期结果"]
-        url = page.create_patient_success_and_get_url(name, birthday, phone, gender, desc)
+        # url = page.create_patient_success_and_get_url(name, birthday, phone, gender, desc)
+        url = page.create_patient_effective(name, birthday, phone, gender, desc)
         assert expected in url, f"当前url {url} 中没有包含字段: {expected}"
+
+    @allure.story("select page show number")
+    @pytest.mark.parametrize("number",[10,20,50,100])
+    def test_count_patients(self,page,number):
+        """ 单页面显示设计及患者数量 """
+        allure.dynamic.title(f"每页显示数量为: {number}")
+        count_pa = page.count_patients(number)
+        count_de =page.count_designs(number)
+        assert count_pa == number,f"并未查询到对应数据:实际值{count_pa} != 预设值{number}"
+        assert count_de == number,f"并未查询到对应数据:实际值{count_pa} != 预设值{number}"
+
+    @allure.story("select patients")
+    @pytest.mark.parametrize("name,phone",[('test','16666666666'),('演示',''),("","139")])
+    def test_select_patients_or_design(self,page,name,phone):
+        allure.dynamic.title(f"查询患者信息{name,phone}")
+        res = page.select_patient(name, phone)
+        assert res is True,f"查询功能异常"
+
+
+    @allure.story("select patients or design")
+    @pytest.mark.parametrize("design_name,status",[('test',''),('张','手术中')])
+    def test_select_patients_or_design(self,page,design_name,status):
+        allure.dynamic.title(f"查询指定患者设计{design_name,status}")
+        res = page.select_design(design_name,status)
+        assert res is True,f"查询功能异常"

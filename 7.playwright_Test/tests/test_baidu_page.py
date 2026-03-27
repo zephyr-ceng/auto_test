@@ -15,7 +15,7 @@ def bm_and_logger():
     bm = BrowserManager(browser_type="chromium", headless=False, logger=log)
     # page = bm.start()
     page = bm.new_page()
-    yield page, log
+    yield BaiduPage(page, logger=log)
     bm.close()
 
 
@@ -26,11 +26,8 @@ class TestBaiduSearch:
     def test_search_text(self, bm_and_logger, query):
         """Search query on Baidu and assert result count > 0."""
         allure.dynamic.title(f"搜索字符串{query}")
-        page, log = bm_and_logger
-        bp = BaiduPage(page, logger=log)
-
-        page.goto("https://www.baidu.com")
-        count = bp.search_text(query)
+        page = bm_and_logger
+        count = page.search_text(query)
         time.sleep(2)
 
         assert count > 0

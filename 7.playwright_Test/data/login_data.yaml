@@ -6,4 +6,4 @@ locators:
   form_error: ".ant-form-item-explain-error"
   toast_message: ".ant-message-notice-content"
   modal_content: ".ant-modal-content"
-  ack_button: "button:has-text(\"我已了解\")"
+  ack_button: "button:has-text('我已了解')"
