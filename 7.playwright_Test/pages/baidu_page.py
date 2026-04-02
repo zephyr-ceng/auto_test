@@ -41,11 +41,11 @@ class BaiduPage(BasePage):
 
         # 触发搜索（使用回车）
         self.send_keys(self.search_input, "Enter")
-
         # 等待结果出现（Playwright 的 locator.wait_for）
         try:
             if self.result_items:
                 self.driver.locator(self.result_items).first.wait_for(timeout=5000)
+                self.take_screenshot('百度搜索截图')
                 count = self.driver.locator(self.result_items).count()
             else:
                 # fallback: try to count results by generic selector
@@ -53,6 +53,8 @@ class BaiduPage(BasePage):
 
             if self.logger:
                 self.logger.info(f"Search for '{text}' returned {count} results")
+
+
             return count
         except Exception as e:
             if self.logger:

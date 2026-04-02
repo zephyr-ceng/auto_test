@@ -1,4 +1,6 @@
 import time
+import re
+from pathlib import Path
 from typing import Any, List, Optional
 
 from core.base_page import BasePage
@@ -31,10 +33,15 @@ class PatientsPage(BasePage):
         self.login_password = shared_cfg.get("password")
         self.cookies = shared_cfg.get("cookies")
         self.cookies_write_time = shared_cfg.get("cookies_write_time")
+        design_cfg = YamlManager(self.logger).read("data/design_page.yaml")
+        self.design_url = design_cfg.get("url")
+        self.design_locators = design_cfg.get("locators")
+
         if not self.login_username or not self.login_password:
             raise RuntimeError(f"username/password not configured in {config_path}")
 
     def _refresh_cookies(self) -> None:
+        """ 刷新cookies """
         now = time.time()
         if self.cookies_write_time is None:
             cookies_write_ts = 0.0
@@ -84,17 +91,15 @@ class PatientsPage(BasePage):
 
         return errors[0] if errors else None
 
-    def open_url(self) -> None:
-        if not self.url:
+    def open_url(self,url) -> None:
+        if not url:
             raise RuntimeError("patients url is not configured")
         self._refresh_cookies()
         if self.cookies:
             self.driver.context.add_cookies(self.cookies)
-        self.driver.goto(self.url)
+        self.driver.goto(url)
         self.driver.wait_for_load_state("networkidle")
         self._accept_webgl_ack()
-        if "/login" in self.driver.url:
-            self._force_login_and_reload()
 
     def _accept_webgl_ack(self) -> None:
         ack_selector = self._selector("ack_button")
@@ -108,23 +113,6 @@ class PatientsPage(BasePage):
                 self.driver.wait_for_timeout(800)
         except Exception:
             return
-
-    def _force_login_and_reload(self) -> None:
-        new_cookies = LoginPage(self.driver, self.logger).get_cookies(
-            self.login_username, self.login_password
-        )
-        if not new_cookies:
-            return
-        local_time = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time()))
-        self.cookies = new_cookies
-        self.cookies_write_time = local_time
-        self._config.update(self.config_path, {"cookies_write_time": local_time})
-        self._config.update(self.config_path, {"cookies": self.cookies})
-        self.driver.context.clear_cookies()
-        self.driver.context.add_cookies(self.cookies)
-        self.driver.goto(self.url)
-        self.driver.wait_for_load_state("networkidle")
-        self._accept_webgl_ack()
 
     def open_create_form(self) -> bool:
         selector = self._selector("new_patient_button")
@@ -183,6 +171,7 @@ class PatientsPage(BasePage):
         return self.click(selector)
 
     def _count_page_items(self, tab_selector_key: str, rows_selector_key: str, number: int) -> int:
+        """ 统计指定元素的数量 """
         if number <= 0:
             raise ValueError("number must be > 0")
 
@@ -206,22 +195,15 @@ class PatientsPage(BasePage):
         return self.count_elements(rows_selector)
 
     def count_patients(self, number: int) -> int:
-        self.open_url()
+        self.open_url(self.url)
         return self._count_page_items("patient_management_tab", "patients_rows", number)
 
     def count_designs(self, number: int) -> int:
-        self.open_url()
+        self.open_url(self.url)
         return self._count_page_items("design_management_tab", "designs_rows", number)
 
-    def create_patient(
-            self,
-            name: str,
-            birthday: str = "",
-            phone: str = "",
-            gender: str = "",
-            remark: str = "",
-    ) -> Optional[str]:
-        self.open_url()
+    def create_patient(self,name: str,birthday: str = "",phone: str = "",gender: str = "",remark: str = "",) -> Optional[str]:
+        self.open_url(self.url)
         self.open_create_form()
         self.input_name(name)
         self.input_birthday(birthday)
@@ -230,33 +212,24 @@ class PatientsPage(BasePage):
         self.input_remark(remark)
         self.click_submit()
         self.driver.wait_for_timeout(1000)
-        return None
 
-    def create_patient_invalid(
-            self,
-            name: str,
-            birthday: str = "",
-            phone: str = "",
-            gender: str = "",
-            remark: str = "",
-    ) -> Optional[str]:
+    def create_patient_invalid(self,name: str,birthday: str = "",phone: str = "",gender: str = "",remark: str = "",) -> Optional[str]:
         self.create_patient(name, birthday, phone, gender, remark)
         return self._first_error_text()
 
-    def create_patient_effective(
-            self,
-            name: str,
-            birthday: str = "",
-            phone: str = "",
-            gender: str = "",
-            remark: str = "",
-    ) -> Optional[str]:
+    def create_patient_effective(self,name: str,birthday: str = "",phone: str = "",gender: str = "",remark: str = "",) -> Optional[str]:
         self.create_patient(name, birthday, phone, gender, remark)
+        deadline = time.time() + 15
+        while time.time() < deadline:
+            current_url = self.driver.url
+            if "createDesign" in current_url or "patientID=" in current_url:
+                return current_url
+            self.driver.wait_for_timeout(500)
         return self.driver.url
 
     def select_patient(self, name: str, phone: str) -> bool:
         """通过 name/phone/gender 查询患者，存在返回 True，不存在返回 False。"""
-        self.open_url()
+        self.open_url(self.url)
         # 点击病患管理后查找相关元素
         tab = self._selector("patient_management_tab")
         if tab:
@@ -294,7 +267,6 @@ class PatientsPage(BasePage):
         else:
             return True
 
-
     def select_design(self, name: str, status: str) -> bool:
         """查询手术设计：先切到设计管理，再按姓名和状态筛选。"""
         if status == '' or status is None:
@@ -304,7 +276,7 @@ class PatientsPage(BasePage):
             print(f"请输入指定类型参数")
             raise ValueError(f"invalid status: {status}")
 
-        self.open_url()
+        self.open_url(self.url)
         # 点击设计管理
         tab = self._selector("design_management_tab")
         if tab:
@@ -313,25 +285,80 @@ class PatientsPage(BasePage):
 
         # 元素定位
         name_input = self._selector("design_search_name_input")
-        status_trigger = self._selector("design_status_trigger")
-        status_option = self._selector("design_status_option")
-        search_button = self._selector("design_search_button")
-        cards_selector = self._selector("designs_rows")
+        status_trigger = self._selector("design_status_trigger")    # 点击状态切换
+        status_option = self._selector("design_status_option")      # 切换手术状态
+        search_button = self._selector("design_search_button")      # 搜索按钮
+        cards_selector = self._selector("designs_rows")             # 指定元素
         if not name_input or not status_trigger or not status_option or not search_button or not cards_selector:
             raise RuntimeError("design query locators are not configured in data/patients_data.yaml")
 
+        # 流程处理
         self.type_text(name_input, name or "", clear_first=True)
         self.click(status_trigger)
         self.click_by_text(status_option,status)
         self.click(search_button)
-        # if not self.type_text(name_input, name or "", clear_first=True) or not self.click_by_text(status_trigger) or self.click(search_button):
-        #     return False
         self.driver.wait_for_timeout(1200)
         cards = self.driver.locator(cards_selector)
         if not name:
             return cards.count() > 0
         return cards.filter(has_text=name).count() > 0
 
+    @staticmethod
+    def _file_is_dcm(dcm_dir: str) -> List[str]:
+        """ 获取文件目录 """
+        target_dir = Path(dcm_dir)
+        if not target_dir.is_absolute():
+            target_dir = (Path(__file__).resolve().parents[1] / target_dir).resolve()
+        if not target_dir.exists() or not target_dir.is_dir():
+            raise FileNotFoundError(f"dcm directory not found: {target_dir}")
+
+        dcm_files = [str(f) for f in target_dir.glob("*.dcm")]
+        dcm_files.extend([str(f) for f in target_dir.glob("*.DCM")])
+        dcm_files = sorted(set(dcm_files))
+        if not dcm_files:
+            raise FileNotFoundError(f"no .dcm files found in: {target_dir}")
+        return dcm_files
+
+    def upload_file(self, dcm_dir: str, ct_name: str, timeout_seconds: int = 300, target_status: int = 1) -> bool:
+        if not self.design_url:
+            raise RuntimeError("design url is not configured in data/design_page.yaml")
+        self.open_url(self.design_url)
+        dcm_files = self._file_is_dcm(dcm_dir)
+
+        # 传入文件等待解析
+        import_data = self.design_locators.get("import_data")
+        import_model = self.design_locators.get("import_model")
+        if not import_data or not import_model:
+            raise RuntimeError("cannot find import data or import model on current page")
+        self.click(import_data)
+        with self.driver.expect_file_chooser(timeout=5000) as chooser_info:
+            self.click(import_model)
+            # import_model_button.first.click(force=True)
+        chooser_info.value.set_files(dcm_files)
+        self.driver.wait_for_timeout(500)
+
+        # 解析完成触发上传
+        input_name = self.design_locators.get("input_name") or "input[placeholder='\u8f93\u5165\u6a21\u578b\u540d\u79f0']"
+        confirmed_btn = self.design_locators.get("confirmed_btn")
+        if not confirmed_btn:
+            raise RuntimeError("cannot find `confirmed_btn` in modal")
+
+        name_input_locator = self.driver.locator(input_name)
+        deadline = time.time() + 60
+        while time.time() < deadline and name_input_locator.count() <= 0:
+            self.driver.wait_for_timeout(500)
+        if name_input_locator.count() <= 0:
+            raise RuntimeError("cannot find model-name input after selecting files")
+
+        name_input_locator.first.click(force=True)
+        name_input_locator.first.fill(ct_name)
+        name_input_locator.first.press("Enter")
+        self.driver.wait_for_timeout(300)
+        self.click(confirmed_btn)
+
+        # 等待上传完成
+        # todo: 上传完成的inner_text的判定及aiTaskStatus判定
+        return False
 
 if __name__ == "__main__":
     from core.browser_manager import BrowserManager
@@ -342,8 +369,6 @@ if __name__ == "__main__":
     try:
         page = manager.start()
         pp = PatientsPage(page, log)
-        # print(pp.select_patient('test', '16666666666'))
-        # print(pp.select_design('test',''))
-        print(pp.select_design('',''))
+        print(pp.upload_file("data/dicom/wujia",'术前CT'))
     finally:
         manager.close()

@@ -43,7 +43,7 @@ class BrowserManager:
 			opts = dict(headless=self.headless)
 			opts.update(self.launch_options)
 			self._browser = browser_type.launch(**opts)
-			self._context = self._browser.new_context()
+			self._context = self._browser.new_context(viewport={'width': 1920, 'height': 1080})
 			self._page = self._context.new_page()
 			if self.logger:
 				self.logger.info(f"Started {self.browser_type} browser (headless={self.headless})")

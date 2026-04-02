@@ -1,4 +1,4 @@
-# Git �ύ��ע����Ŀ���в����Ļ����ļ�����־�ļ����ύ
+# Git ignore file for a Python project
 
 # Python cache
 __pycache__/
@@ -12,6 +12,9 @@ __pycache__/
 # Logs
 logs/
 *.log
+
+# data
+7.playwright_Test/data/dicom/
 
 # IDE
 .idea/

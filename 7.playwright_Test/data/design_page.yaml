@@ -1,0 +1,7 @@
+url: 'https://x.finetool.cn/createDesign?patientID=642972813557358592'
+locators:
+  import_data: "button:has-text('导入数据')"
+  import_model: "button:has-text('导入模型文件 (.STL, .DCM)')"
+  input_name: '//input[@placeholder="输入模型名称"]'
+  confirmed_btn: "button:has-text('确 认')"
+  other: '修改`_wait_upload_complete`& `_is_ai_status`，将`_wait_upload_complete`修改为_is_upload_status,该函数只判定’导入中-xx%‘是否为100%，_is_ai_status目前没有效果，需要判定接口返回json的字段中包含`aiTaskStatus`=1，然后再`upload_file`中先判定文本，返回True后，再判断aiTaskStatus, 你可以调用playwright mcp进行测试'

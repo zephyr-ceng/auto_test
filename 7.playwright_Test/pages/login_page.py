@@ -64,19 +64,22 @@ class LoginPage(BasePage):
             return []
 
     def login_account(self, account: str, password: str) -> Optional[str]:
-        self.open_login_page()
-        self.accept_webgl_ack()
-        self.input_account(account)
-        self.input_password(password)
-        self.click_login()
-        self.driver.wait_for_timeout(1200)
+        try:
+            self.open_login_page()
+            self.accept_webgl_ack()
+            self.input_account(account)
+            self.input_password(password)
+            self.click_login()
+            self.driver.wait_for_timeout(1200)
 
-        texts = []
-        texts.extend(self._collect_texts(self.form_error))
-        texts.extend(self._collect_texts(self.toast_message))
-        texts.extend(self._collect_texts(self.modal_content))
-        combined = "\n".join(texts).strip()
-        return combined or None
+            texts = []
+            texts.extend(self._collect_texts(self.form_error))
+            texts.extend(self._collect_texts(self.toast_message))
+            texts.extend(self._collect_texts(self.modal_content))
+            combined = "\n".join(texts).strip()
+            return combined or None
+        except Exception as e:
+            self.driver.take_screenshot('登录失败')
 
     def get_cookies(self, account: str, password: str) -> Optional[list]:
         self.open_login_page()
@@ -101,3 +104,6 @@ if __name__ == "__main__":
         print(login.get_cookies("admin", "fyton@202602"))
     finally:
         manager.close()
+
+
+

@@ -29,5 +29,4 @@ class TestBaiduSearch:
         page = bm_and_logger
         count = page.search_text(query)
         time.sleep(2)
-
         assert count > 0
