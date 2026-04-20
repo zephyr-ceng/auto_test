@@ -1,1 +1,1 @@
-{"id":"516a06deffeb0c88680d4be827dc3dd4","fullName":"tests.test_baidu_page.TestBaiduSearch#test_search_text","name":"Search specified text and assert result count > 0","status":"broken","testResultsByEnv":{"default":"2a3841ab4b57871f9facb9e62c8b320a"}}
+{"id":"516a06deffeb0c88680d4be827dc3dd4","fullName":"tests.test_baidu_page.TestBaiduSearch#test_search_text","name":"Search specified text and assert result count > 0","status":"failed","testResultsByEnv":{"default":"2a3841ab4b57871f9facb9e62c8b320a"}}

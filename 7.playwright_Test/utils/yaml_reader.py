@@ -126,6 +126,6 @@ class YamlManager:
 
 if __name__ == "__main__":
     logger = Logger("yaml_manager")
-    file_path = "data/login_data.yaml"
+    file_path = "data/design_page.yaml"
     data = YamlManager(logger).read(file_path)
     print(data.get("url"))

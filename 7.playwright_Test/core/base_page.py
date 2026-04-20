@@ -127,4 +127,3 @@ class BasePage:
             if self.logger:
                 self.logger.error(f"Take screenshot failed: {e}")
             return False
-

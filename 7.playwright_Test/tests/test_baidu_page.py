@@ -12,7 +12,7 @@ from utils.logger import Logger
 def bm_and_logger():
     """Start browser and provide (page, logger); close browser in teardown."""
     log = Logger("baidu_test")
-    bm = BrowserManager(browser_type="chromium", headless=False, logger=log)
+    bm = BrowserManager(browser_type="chromium", headless=True, logger=log)
     # page = bm.start()
     page = bm.new_page()
     yield BaiduPage(page, logger=log)
