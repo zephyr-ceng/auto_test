@@ -3,7 +3,6 @@ from collections import deque
 from pathlib import Path
 from typing import Any, List, Optional
 
-from playwright.sync_api import expect
 from core.base_page import BasePage
 from pages.login_page import LoginPage
 from utils.yaml_reader import YamlManager
@@ -52,6 +51,74 @@ class PatientsPage(BasePage):
 
         # other
         self._responses = deque(maxlen=10)
+
+    """************************************************  基础函数  **********************************************************************************  """
+
+    def _open_url(self, url) -> None:
+        if not url:
+            raise RuntimeError("patients url is not configured")
+        self._refresh_cookies()
+        if self.cookies:
+            self.driver.context.add_cookies(self.cookies)
+        self.driver.goto(url)
+        self.driver.wait_for_load_state("networkidle")
+        self._accept_webgl_ack()
+
+    def _open_create_form(self) -> bool:
+        selector = self._selector("new_patient_button")
+        if not selector:
+            return False
+        ok = self.click(selector)
+        if ok:
+            self.wait_for_time(500)
+        return ok
+
+    def _input_name(self, name: str) -> bool:
+        selector = self._selector("name")
+        if not selector:
+            return False
+        return self.type_text(selector, name or "", clear_first=True)
+
+    def _input_birthday(self, birthday: str) -> bool:
+        selector = self._selector("birthday")
+        if not selector:
+            return True
+        return self.type_text(selector, birthday or "", clear_first=True)
+
+    def _input_phone(self, phone: str) -> bool:
+        selector = self._selector("phone")
+        if not selector:
+            return True
+        return self.type_text(selector, phone or "", clear_first=True)
+
+    def _select_gender(self, gender: str) -> bool:
+        gender_text = (gender or "").strip()
+        if not gender_text:
+            return True
+        generic_selector = self._selector("gender")
+        if generic_selector:
+            return self.type_text(generic_selector, gender_text, clear_first=True)
+
+        lower_text = gender_text.lower()
+        if lower_text in {"male", "m", "男", "男性"}:
+            male_selector = self._selector("gender_male")
+            return self.click(male_selector) if male_selector else False
+        if lower_text in {"female", "f", "女", "女性"}:
+            female_selector = self._selector("gender_female")
+            return self.click(female_selector) if female_selector else False
+        return False
+
+    def _input_remark(self, remark: str) -> bool:
+        selector = self._selector("remark")
+        if not selector:
+            return True
+        return self.type_text(selector, remark or "", clear_first=True)
+
+    def _click_submit(self) -> bool:
+        selector = self._selector("submit")
+        if not selector:
+            return False
+        return self.click(selector)
 
     def _refresh_cookies(self) -> None:
         """ 刷新cookies """
@@ -109,12 +176,12 @@ class PatientsPage(BasePage):
             if ack.count() > 0 and ack.is_visible():
                 ack.click()
                 self.driver.wait_for_load_state("networkidle")
-                self.driver.wait_for_timeout(800)
+                self.wait_for_time(800)
         except Exception:
             return
 
     def _count_page_items(self, tab_selector_key: str, rows_selector_key: str, number: int) -> int:
-        """ 统计指定元素的数量 """
+        """ 统计设计or患者的数量 """
         if number <= 0:
             raise ValueError("number must be > 0")
 
@@ -129,12 +196,12 @@ class PatientsPage(BasePage):
 
         if tab_selector:
             self.click(tab_selector)
-            self.driver.wait_for_timeout(600)
+            self.wait_for_time(600)
         if not self.click(trigger):
             raise RuntimeError("failed to open page size dropdown")
         if not self.click_by_text(options, str(number)):
             raise RuntimeError(f"failed to select page size option: {number}")
-        self.driver.wait_for_timeout(800)
+        self.wait_for_time(800)
         return self.count_elements(rows_selector)
 
     @staticmethod
@@ -205,7 +272,7 @@ class PatientsPage(BasePage):
                     print(f"最终捕获的状态序列: {list(self._responses)}")  # 转list打印
                     self._responses.clear()  # 清空缓存队列
                     return True
-                self.driver.wait_for_timeout(500)  # Playwright 推荐的非阻塞等待（500ms 检查一次，响应更快）
+                self.wait_for_time(500)  # Playwright 推荐的非阻塞等待（500ms 检查一次，响应更快）
 
         finally:
             # 3. 核心：无论成功、失败或超时，必须移除监听器，否则下次调用会产生重复日志
@@ -213,125 +280,84 @@ class PatientsPage(BasePage):
 
         return False
 
-    """************************************************  基础事件  **********************************************************************************  """
+    # TODO: 新建病例及牙位选择未完成，需要持续更新
+    def create_tooth(self, position: (list[int]), tag: str):
+        url = self.driver.url
+        if 'patientID' not in url:
+            print(f"请跳转至患者详情页面，当前的url为{url}")
+            return
+        if position is None:
+            print(f"请确认牙位信息")
+            return
+        dcm_locator = self.design_locators.get("dcm_locator")
+        ele = self
+        dcm_number = self.count_elements(dcm_locator)
+        if dcm_number >= 1:
+            # 执行牙位选择
+            new_case_btn = self.design_locators.get("new_case_btn")
+            self.click(self.patient_locators())
+            for i in range(len(position)):
+                self.click(self.driver.locator(f"svg [data-name='{position}']"))
+        pass
 
-    def open_url(self, url) -> None:
-        if not url:
-            raise RuntimeError("patients url is not configured")
-        self._refresh_cookies()
-        if self.cookies:
-            self.driver.context.add_cookies(self.cookies)
-        self.driver.goto(url)
-        self.driver.wait_for_load_state("networkidle")
-        self._accept_webgl_ack()
-
-    def open_create_form(self) -> bool:
-        selector = self._selector("new_patient_button")
-        if not selector:
-            return False
-        ok = self.click(selector)
-        if ok:
-            self.driver.wait_for_timeout(500)
-        return ok
-
-    def input_name(self, name: str) -> bool:
-        selector = self._selector("name")
-        if not selector:
-            return False
-        return self.type_text(selector, name or "", clear_first=True)
-
-    def input_birthday(self, birthday: str) -> bool:
-        selector = self._selector("birthday")
-        if not selector:
-            return True
-        return self.type_text(selector, birthday or "", clear_first=True)
-
-    def input_phone(self, phone: str) -> bool:
-        selector = self._selector("phone")
-        if not selector:
-            return True
-        return self.type_text(selector, phone or "", clear_first=True)
-
-    def select_gender(self, gender: str) -> bool:
-        gender_text = (gender or "").strip()
-        if not gender_text:
-            return True
-        generic_selector = self._selector("gender")
-        if generic_selector:
-            return self.type_text(generic_selector, gender_text, clear_first=True)
-
-        lower_text = gender_text.lower()
-        if lower_text in {"male", "m", "男", "男性"}:
-            male_selector = self._selector("gender_male")
-            return self.click(male_selector) if male_selector else False
-        if lower_text in {"female", "f", "女", "女性"}:
-            female_selector = self._selector("gender_female")
-            return self.click(female_selector) if female_selector else False
-        return False
-
-    def input_remark(self, remark: str) -> bool:
-        selector = self._selector("remark")
-        if not selector:
-            return True
-        return self.type_text(selector, remark or "", clear_first=True)
-
-    def click_submit(self) -> bool:
-        selector = self._selector("submit")
-        if not selector:
-            return False
-        return self.click(selector)
+    def create_design(self, name, dcm_name, ct_name):
+        self.create_patient(name)
+        status = self.upload_file(dcm_name, ct_name)
+        if status:
+            # TODO: 创建病例
+            pass
 
     """************************************************  测试函数  **********************************************************************************  """
 
     def count_page_patients(self, number: int) -> int:
         """ 统计单页患者数量 """
-        self.open_url(self.patient_url)
+        self._open_url(self.patient_url)
         return self._count_page_items("patient_management_tab", "patients_rows", number)
 
     def count_designs(self, number: int) -> int:
         """ 统计单页设计数量 """
-        self.open_url(self.patient_url)
+        self._open_url(self.patient_url)
         return self._count_page_items("design_management_tab", "designs_rows", number)
 
     def create_patient(self, name: str, birthday: str = "", phone: str = "", gender: str = "", remark: str = "", ) -> \
             Optional[str]:
-        """ 新建患者信息 """
-        self.open_url(self.patient_url)
-        self.open_create_form()
-        self.input_name(name)
-        self.input_birthday(birthday)
-        self.input_phone(phone)
-        self.select_gender(gender)
-        self.input_remark(remark)
-        self.click_submit()
-        self.driver.wait_for_timeout(1000)
+        """ 新建患者 """
+        self._open_url(self.patient_url)
+        self._open_create_form()
+        self._input_name(name)
+        self._input_birthday(birthday)
+        self._input_phone(phone)
+        self._select_gender(gender)
+        self._input_remark(remark)
+        self._click_submit()
+        self.wait_for_time(1000)
 
     def create_patient_invalid(self, name: str, birthday: str = "", phone: str = "", gender: str = "",
                                remark: str = "", ) -> Optional[str]:
-        """ 新建无效患者信息，返回表单提示 """
+        """ 新建无效患者，返回表单提示 """
         self.create_patient(name, birthday, phone, gender, remark)
         return self._first_error_text()
 
     def create_patient_effective(self, name: str, birthday: str = "", phone: str = "", gender: str = "",
                                  remark: str = "", ) -> Optional[str]:
-        """ 新建患者有效信息，返回患者的URL """
+        """ 新建患者有效，返回患者的URL """
         self.create_patient(name, birthday, phone, gender, remark)
         deadline = time.time() + 15
         while time.time() < deadline:
             current_url = self.driver.url
             if "createDesign" in current_url or "patientID=" in current_url:
                 return current_url
-            self.driver.wait_for_timeout(500)
+            self.wait_for_time(500)
         return self.driver.url
 
     def select_patient(self, name: str, phone: str) -> bool:
         """通过 name/phone/gender 查询患者，存在返回 True，不存在返回 False。"""
-        self.open_url(self.patient_url)
+        self._open_url(self.patient_url)
         # 点击病患管理后查找相关元素
         tab = self._selector("patient_management_tab")
         if tab:
             self.click(tab)
-            self.driver.wait_for_timeout(500)
+            self.wait_for_time(500)
 
         name_input = self._selector("patient_search_name_input")
         phone_input = self._selector("patient_search_phone_input")
@@ -343,7 +369,7 @@ class PatientsPage(BasePage):
         self.type_text(name_input, name or "", clear_first=True)
         self.type_text(phone_input, phone or "", clear_first=True)
         self.click(search_button)
-        self.driver.wait_for_timeout(1200)
+        self.wait_for_time(1200)
         rows = self.driver.locator(row_selector)
         res = []
         ele_count = rows.count()
@@ -373,12 +399,12 @@ class PatientsPage(BasePage):
             print(f"请输入指定类型参数")
             raise ValueError(f"invalid status: {status}")
 
-        self.open_url(self.patient_url)
+        self._open_url(self.patient_url)
         # 点击设计管理
         tab = self._selector("design_management_tab")
         if tab:
             self.click(tab)
-            self.driver.wait_for_timeout(500)
+            self.wait_for_time(500)
 
         # 元素定位
         name_input = self._selector("design_search_name_input")
@@ -394,13 +420,13 @@ class PatientsPage(BasePage):
         self.click(status_trigger)
         self.click_by_text(status_option, status)
         self.click(search_button)
-        self.driver.wait_for_timeout(1200)
+        self.wait_for_time(1200)
         cards = self.driver.locator(cards_selector)
         if not name:
             return cards.count() > 0
         return cards.filter(has_text=name).count() > 0
 
-    def upload_file(self, dcm_dir: str, ct_name: str, timeout_ms: int = 180000, target_status: int = 2) -> bool:
+    def dcm_render(self, dcm_dir: str, ct_name: str, timeout_ms: int = 180000, target_status: int = 2) -> bool:
         """ 文件上传 """
         # TODO: 暂时使用手动创建用户
         self.create_patient(self._random.random_chinese_name())
@@ -412,64 +438,37 @@ class PatientsPage(BasePage):
         if not import_data or not import_model:
             raise RuntimeError("cannot find import data or import model on current page")
         self.click(import_data)
+
         # 文件选择
         with self.driver.expect_file_chooser(timeout=5000) as chooser_info:
             self.click(import_model)
         chooser_info.value.set_files(dcm_files)
-        self.driver.wait_for_timeout(500)
+        self.wait_for_time(500)
 
         # 解析完成触发上传
-        input_name = self.design_locators.get(
-            "input_name") or "input[placeholder='\u8f93\u5165\u6a21\u578b\u540d\u79f0']"
+        input_dcm_name = self.design_locators.get(
+            "input_dcm_name") or "input[placeholder='\u8f93\u5165\u6a21\u578b\u540d\u79f0']"
         confirmed_btn = self.design_locators.get("confirmed_btn")
         if not confirmed_btn:
             raise RuntimeError("cannot find `confirmed_btn` in modal")
 
-        name_input_locator = self.driver.locator(input_name)
+        name_input_locator = self.driver.locator(input_dcm_name)
         deadline = time.time() + 60
         while time.time() < deadline and name_input_locator.count() <= 0:
-            self.driver.wait_for_timeout(500)
+            self.wait_for_time(500)
         if name_input_locator.count() <= 0:
             raise RuntimeError("cannot find model-name input after selecting files")
 
         name_input_locator.first.click(force=True)
         name_input_locator.first.fill(ct_name)
         name_input_locator.first.press("Enter")
-        self.driver.wait_for_timeout(300)
+        self.wait_for_time(300)
         self.click(confirmed_btn)
 
         status = self._is_ai_status(target_status=target_status, timeout_ms=timeout_ms)
         if self.logger:
             self.logger.info(f"DCM渲染状态为{status}")
         return status
-        """ 
-            def create_tooth(self, position: (list[int]), tag: str):
-                url = self.driver.url
-                if 'patientID' not in url:
-                    print(f"请跳转至患者详情页面，当前的url为{url}")
-                    return
-                if position is None:
-                    print(f"请确认牙位信息")
-                    return
-                dcm_locator = self.design_locators.get("dcm_locator")
-                ele = self
-                dcm_number = self.count_elements(dcm_locator)
-                if dcm_number >= 1:
-                    # 执行牙位选择
-                    new_case_btn = self.design_locators.get("new_case_btn")
-                    self.click(self.patient_locators())
-                    for i in range(len(position)):
-                        self.click(self.driver.locator(f"svg [data-name='{position}']"))
-                pass
-        
-            def create_design(self, name, dcm_name, ct_name):
-                self.create_patient(name)
-                status = self.upload_file(dcm_name, ct_name)
-                if status:
-                    # TODO: 创建病例
-                    pass
-        
-        """
 
 
 if __name__ == "__main__":
@@ -481,7 +480,7 @@ if __name__ == "__main__":
     try:
         page = manager.start()
         pp = PatientsPage(page, log)
-        print(pp.upload_file("data/dicom/wujia", '术前CT'))
+        print(pp.dcm_render("data/dicom/wujia", '术前CT'))
         # pp.create_patient_invalid('test')
     finally:
         manager.close()

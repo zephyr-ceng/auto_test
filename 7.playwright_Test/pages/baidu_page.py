@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Optional, Any
 from core.base_page import BasePage
 from utils.yaml_reader import YamlManager
@@ -39,8 +40,8 @@ class BaiduPage(BasePage):
             if self.logger:
                 self.logger.warning("typing may have failed, trying to press Enter")
 
-        # 触发搜索（使用回车）
-        self.send_keys(self.search_input, "Enter")
+        # 触发搜索（使用页面级回车）
+        self.driver.keyboard.press("Enter")
         # 等待结果出现（Playwright 的 locator.wait_for）
         try:
             if self.result_items:
@@ -54,9 +55,23 @@ class BaiduPage(BasePage):
             if self.logger:
                 self.logger.info(f"Search for '{text}' returned {count} results")
 
-
             return count
         except Exception as e:
             if self.logger:
                 self.logger.error(f"Failed to get search results: {e}")
             return 0
+
+
+if __name__ == "__main__":
+    from core.browser_manager import BrowserManager
+    from utils.logger import Logger
+
+    log = Logger("login_test")
+    manager = BrowserManager(browser_type="chromium", headless=False, logger=log)
+    try:
+        page = manager.start()
+        baidu_page = BaiduPage(page, logger=log)
+        res = baidu_page.search_text("selenium")
+        print(res)
+    finally:
+        manager.close()

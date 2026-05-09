@@ -1,0 +1,12 @@
+.ai/
+*/__pycache__/
+.codex/
+.vscode/
+.pytest_cache/
+.venv/
+.idea/
+logs/
+reports/*
+reports/html/*
+data/dicom/张凤_20241114100330_Dicom
+data/dicom/20240718_101201
