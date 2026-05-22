@@ -1,4 +1,5 @@
+base_url: "https://x.finetool.cn"
 username: "admin"
 password: "fyton@202602"
-cookies_write_time: '2026-05-09 17:31:19'
-cookies: [{name: session, value: b71974ae-36ec-4a21-83f1-f4ec5c584086, domain: tars.finetool.cn, path: /, expires: 1779615078.552798, httpOnly: false, secure: true, sameSite: None}]
+cookies_write_time: '2026-05-21 16:02:42'
+cookies: [{name: session, value: 492e4364-a88a-43ad-a4e6-d7216c76e9d6, domain: tars.finetool.cn, path: /, expires: 1780646560.987534, httpOnly: false, secure: true, sameSite: None}]
