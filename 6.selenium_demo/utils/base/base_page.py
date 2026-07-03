@@ -7,9 +7,14 @@ import time
 from selenium.webdriver.support import expected_conditions as EC
 
 """********************************************** 本地包 **********************************************"""
-from element import ElementFactory
-from locator_manager import LocatorManager
-from element import BaseElement
+try:
+    from .element import ElementFactory
+    from .locator_manager import LocatorManager
+    from .element import BaseElement
+except ImportError:
+    from element import ElementFactory
+    from locator_manager import LocatorManager
+    from element import BaseElement
 from utils.tool.logger_manager import SimpleLogger
 from utils.tool.path_manager import SavePath
 
@@ -37,7 +42,7 @@ def element_action_logger(func):
             if locator:
                 self.logger.error(f"[ERROR] {func.__name__} -> 元素操作失败: {locator}, 异常: {e}")
                 # 可选：截图
-                self.screenshot(SavePath().get_screenshots_path())
+                self.take_screenshot()
                 # self.screenshot(f"error_{func.__name__}")
             else:
                 self.logger.error(f"[ERROR] {func.__name__} 异常: {e}")

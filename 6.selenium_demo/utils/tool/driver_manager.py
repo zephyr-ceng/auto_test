@@ -116,6 +116,57 @@ class DriverManager:
 
 # 使用示例
 
+class LocalDriverManager:
+    """Local WebDriver manager for tests that run on the current machine."""
+
+    def __init__(self, browser=None, headless=None, logger_name="driver_local"):
+        folder = SavePath()
+        self.browser = (browser or folder.get("selenium", "browser", "chrome")).lower()
+        if headless is None:
+            headless = folder.get("selenium", "headless", "false").lower() == "true"
+        self.headless = headless
+        self.driver = None
+        self.logger = SimpleLogger(logger_name)
+
+    def _build_chrome_options(self):
+        options = webdriver.ChromeOptions()
+        if self.headless:
+            options.add_argument("--headless=new")
+        options.add_argument("--start-maximized")
+        options.add_argument("--window-size=1920,1080")
+        options.add_argument("--no-sandbox")
+        options.add_argument("--disable-dev-shm-usage")
+        options.add_experimental_option("excludeSwitches", ["enable-automation"])
+        options.add_experimental_option("useAutomationExtension", False)
+        return options
+
+    def connect(self):
+        if self.browser != "chrome":
+            raise ValueError(f"Unsupported local browser: {self.browser}")
+
+        options = self._build_chrome_options()
+        self.driver = webdriver.Chrome(options=options)
+        self.driver.implicitly_wait(
+            int(SavePath().get("selenium", "implicit_wait", "10"))
+        )
+        self.driver.set_page_load_timeout(
+            int(SavePath().get("selenium", "page_load_timeout", "30"))
+        )
+        self.logger.info("Local Chrome WebDriver started")
+        return True
+
+    def get_driver(self):
+        if self.driver is None:
+            raise RuntimeError("Local WebDriver is not initialized. Call connect() first.")
+        return self.driver
+
+    def close(self):
+        if self.driver:
+            self.driver.quit()
+            self.logger.info("Local Chrome WebDriver closed")
+            self.driver = None
+
+
 # if __name__ == "__main__":
 #     # 配置
 #     VM_CONFIG = {"ip": "192.168.58.128", "port": 5555, "retries": 5}  # 你的虚拟机IP

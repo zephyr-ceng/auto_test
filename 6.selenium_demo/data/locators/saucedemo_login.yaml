@@ -1,0 +1,10 @@
+saucedemo_login:
+  username_input:
+    by: id
+    value: user-name
+  password_input:
+    by: id
+    value: password
+  login_button:
+    by: id
+    value: login-button

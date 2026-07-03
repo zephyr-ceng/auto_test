@@ -5,7 +5,10 @@ from selenium.webdriver.support.ui import Select
 
 """********************************************** 本地类 ********************************************** """
 from utils.tool.logger_manager import SimpleLogger
-from wait import WaitUtils,retry_on_exception
+try:
+    from .wait import WaitUtils,retry_on_exception
+except ImportError:
+    from wait import WaitUtils,retry_on_exception
 
 # from selenium.webdriver.common.keys import Keys
 
